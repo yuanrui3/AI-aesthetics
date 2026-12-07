@@ -116,8 +116,11 @@ Two of these need a caveat.
 - **Gemma 4 31B's P4 on E3** is "supported" only as a rise from an *outward* lean at 8%
   (0.306 on this statistic) to near .5 at 25% (0.554). It is not a rise in inward
   preference like people's (.70 to .82).
-- **Nemotron's P6:** its interval lies within the individual raters' range (−.28 to −.46) and
-  far from the aggregate over images (−.85 to −.88). The data are 20 complete families.
+- **Nemotron's P6:** its estimate (−0.322) lies within the individual raters' range (−.28 to
+  −.46). But its interval (−0.533 to −0.071) is wide and reaches past that range at both
+  ends. The whole interval lies far from the aggregate over images (−.85 to −.88). The data
+  are 20 complete families. *(Corrected 2026-12-07: the first version said the interval lay
+  within the individual range.)*
 
 ## Limitations
 

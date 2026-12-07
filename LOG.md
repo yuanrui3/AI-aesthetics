@@ -414,3 +414,13 @@ The owner replied "Approve as recommended" to the Gate 1 package. What that sett
   summary.
 - **Committed `runs/nvidia-test/`** (4 files, about 29 MB) with the reports. It stays local;
   the public copy removes `runs/nvidia-*`.
+- **Check of the unattended summary, 2026-12-07.**
+  - The scheduled task ran on time. It wrote the reports, committed `603f995`, and pushed to
+    GitHub at 19:33 on 2026-11-27, merging the owner's Zenodo commit as designed. No NVIDIA
+    reply files are on GitHub.
+  - Every number in the summary was checked against `reports/nvidia_addendum.csv`. They match
+    apart from third-decimal rounding of a few interval ends.
+  - One sentence was wrong: it said Nemotron's P6 interval lay within the individual raters'
+    range. Only the estimate does; the interval (−0.533 to −0.071) reaches past it at both
+    ends. Corrected locally and marked as corrected. Publishing the correction waits for the
+    owner.

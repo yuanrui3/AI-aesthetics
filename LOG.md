@@ -424,3 +424,7 @@ The owner replied "Approve as recommended" to the Gate 1 package. What that sett
     range. Only the estimate does; the interval (−0.533 to −0.071) reaches past it at both
     ends. Corrected locally and marked as corrected. Publishing the correction waits for the
     owner.
+  - **Published, 2026-12-07, on the owner's say ("Yes, publish it").**
+    `scripts/public_release.py --push`: all five checks passed. GitHub went from `6ba353c` to
+    `21fd4c6`, with no force and the owner's Zenodo commit kept. Read back from GitHub: the
+    corrected P6 sentence is there, `.zenodo.json` is there, and no `runs/nvidia-*` path is.

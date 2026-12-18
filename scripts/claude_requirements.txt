@@ -1,0 +1,23 @@
+# Tier 2 (Claude models) runs in its own venv so the frozen pyproject.toml and uv.lock stay untouched.
+# Rebuild it (from the project folder, after . .\scripts\env.ps1):
+#   uv venv .tools\claude-venv --python 3.12
+#   uv pip install --python .tools\claude-venv\Scripts\python.exe -r scripts\claude_requirements.txt
+# numpy and pillow match uv.lock; the rest is the Anthropic SDK and its dependencies, 2026-12-18.
+annotated-types==0.8.0
+anthropic==2.22.0
+anyio==4.16.0
+docstring-parser==0.18.0
+h11==0.16.0
+httpcore2==2.18.1
+httpx2==2.18.1
+idna==3.22
+jiter==0.21.0
+numpy==2.5.4
+opentelemetry-api==1.46.2
+pillow==13.0.0
+pydantic==2.14.4
+pydantic-core==2.50.5
+sniffio==1.3.1
+truststore==0.10.5
+typing-extensions==4.16.0
+typing-inspection==0.4.5

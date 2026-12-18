@@ -364,6 +364,74 @@ stop time.**
   time.
 - Its self-test on simulated replies recovers known values without bias.
 
+## Tier 2: Claude models (sixth amendment; added 2026-12-18, before any test request)
+
+Tier 2 was planned at Gate 2 and kept conditional on the owner confirming API credit. On
+2026-12-18 the owner approved $10 of their own Anthropic API credit. This section fixes how it
+is spent. It was written after the dev probe and the dev look below, and before any request on
+the test split.
+
+- **Models:** Claude Haiku 5.5 (`claude-haiku-5-5`) and Claude Sonnet 5.5
+  (`claude-sonnet-5-5`), through the official Python SDK (`anthropic` 2.22.0, API version
+  `2026-10-21`), in a venv of its own (`.tools/claude-venv`, pins in
+  `scripts/claude_requirements.txt`), so that the frozen `pyproject.toml` and `uv.lock` are
+  untouched. Each reply records the model the API reports as having served it.
+- **Requests:** the frozen v1 two-image presentations, in the NVIDIA addendum's fixed random
+  order of whole pairs (`run_api.trials_for`, order seed 0).
+  - Thinking off, as for every other model here: `{"type": "disabled"}` for Haiku,
+    `{"type": "between_tools"}` for Sonnet, which rejects "disabled" (no tools are sent, so
+    it does no thinking).
+  - Effort pinned at each model's API default: Haiku `medium`, Sonnet `high`.
+  - `max_tokens` 16, as in the NVIDIA addendum.
+  - No sampling parameters. The API version rejects them, so the server's defaults apply.
+    The API takes no seed, so replies cannot be redrawn exactly. The requests can be.
+  - Sent through the Message Batches API at half price, 4,000 requests per batch. Requests
+    that error or expire are sent again, for up to four rounds.
+- **Design, in this order:** each stage starts only after the one before has been collected.
+  1. Haiku, sample 1, all 23,012 presentations.
+  2. Sonnet, sample 1, on the experiments Gate 2 named for it: E1 (all pairs), E2 at the
+     90 px shift, E3 flip and centre pairs, each with its identical pairs. That is 9,400
+     presentations.
+  3. Haiku, sample 2, all 23,012 presentations.
+- **Budget:** a hard stop at $9.50 in total, the probe included.
+  - Before each batch the runner adds what has been billed (the API's own token counts), the
+    bound of batches still open, and this batch's bound. The bound takes input tokens as
+    already billed for the same presentation, else the dev count plus 5%, and every reply at
+    the 16-token cap.
+  - A batch that could pass the stop is not sent, and the stages after it are not run.
+  - Expected spend is about $8.80. Anything not run is reported as not run.
+  - Because batches follow the random pair order, a stage cut short covers a random subset
+    of whole pairs.
+- **Reply rule p2 (primary for Claude).** p2 is the NVIDIA addendum's rule p1, plus one
+  condition: the answer must stand alone. After it may come only closing markdown, quotes,
+  brackets and `.` or `!`, then the end of the reply or a line break. p1 is stored beside it
+  for every reply.
+  - Why: in the dev look both models answered the E4 weight question with a description,
+    not a letter. Haiku opens with "Image A has the largest coloured rectangle ...", which p1
+    reads as the answer A: 6 of its 8 dev replies were misread that way. On every probe
+    reply to the preference and same/different questions, p1 and p2 agree.
+  - A refusal (`stop_reason` "refusal") is off-menu, and its category is recorded.
+- **E4 weight:** reported with its on-menu count. If fewer than half of a model's weight
+  replies are on-menu under p2, the weight effect is reported as "does not answer with a
+  letter" and not estimated. Only Haiku is asked the weight question.
+- **Analysis:** as in the NVIDIA addendum, with the visibility rule, the refusal rule (more
+  than a fifth of preference replies off-menu), P_cells with ties counted as one half, and
+  complete pairs.
+  - Haiku's two samples are both counted per presentation.
+  - Predictions P2, P3, P4 and P6 are decided on the pre-registered sign statistic and
+    labelled so, as for the NVIDIA models. For Sonnet, only those its experiments cover: P2,
+    P3, P6, and P4's E1 and E3 parts.
+  - The analysis script is written and self-tested on simulated replies before any test
+    reply is read.
+- **What had been seen:** dev replies only.
+  - The probe: 22 dev presentations per model sent directly, and a batch of 6.
+  - The look: 8 dev weight presentations per model, with room to finish.
+  - Token counts from the free counting endpoint.
+  - Nothing from the test split.
+- **Freeze:** `FROZEN_CLAUDE.json` records the commit. The run refuses to start if
+  `src/aesx/api_claude.py`, `scripts/run_claude.py` or `scripts/claude_requirements.txt`
+  differs from it, if the main freeze fails, or if the installed SDK is not 2.22.0.
+
 ## Freeze checklist
 
 - [x] Owner has approved the experiment set (Gate 1, 2026-11-15) and the model list

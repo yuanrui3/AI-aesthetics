@@ -1,0 +1,25 @@
+{
+  "frozen_at": "2026-12-18T05:28:15Z",
+  "commit": "12aceef9e5e5d3897746112b51bf3f169b33ee73",
+  "approval": "Owner approved $10 of their own Anthropic API credit (2026-12-18). Dev probe and dev look passed; reply rule p2 fixed after the look (PLAN.md, sixth amendment), before any test request.",
+  "main_freeze_commit": "41b9cbe3956ea1dcfcb4771f81242529ea08fc3d",
+  "sdk_version": "2.22.0",
+  "api_version": "2026-10-21",
+  "models": {
+    "claude-haiku-5-5": {"thinking": {"type": "disabled"}, "effort": "medium"},
+    "claude-sonnet-5-5": {"thinking": {"type": "between_tools"}, "effort": "high"}
+  },
+  "max_tokens": 16,
+  "sampling": "none sent (API defaults)",
+  "stages": [["claude-haiku-5-5", 1, "all"], ["claude-sonnet-5-5", 1, "anchored"], ["claude-haiku-5-5", 2, "all"]],
+  "anchored": {"apb": "all pairs", "multiobject": ["balance"], "framing": ["flip", "centre"]},
+  "presentations": {"all": 23012, "anchored": 9400},
+  "batch_size": 4000,
+  "budget_stop_usd": 9.5,
+  "parse_version": "p2 (p1 stored beside it)",
+  "prompt_version": "v1",
+  "order_seed": 0,
+  "split": "test",
+  "layout": "two",
+  "claude_paths": ["src/aesx/api_claude.py", "scripts/run_claude.py", "scripts/claude_requirements.txt"]
+}

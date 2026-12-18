@@ -7,6 +7,8 @@
 The public copy is a git-filter-repo rewrite of this repository's full history.
 - Every `runs/nvidia-*` path is removed. NVIDIA's API Trial Terms (4.2) do not allow
   generated replies to be redistributed.
+- Every `runs/claude-*` path is removed too. The owner chose to publish Tier 2 as reports
+  only (2026-12-18).
 - Local user names in file paths are replaced as listed in `.tools/release/replacements.txt`.
   That file is git-ignored, because it names them.
 - The public remote's URL is read from `.tools/release/remote.txt`, also git-ignored.
@@ -36,6 +38,11 @@ TOOLS = ROOT / ".tools" / "release"
 FILTER = ROOT / ".tools" / "release-venv" / "Scripts" / "git-filter-repo.exe"
 PLACEHOLDER = ("aesthetics-experiment (local)", "local@invalid")
 NO_PROMPT = {**os.environ, "GIT_TERMINAL_PROMPT": "0", "GCM_INTERACTIVE": "never"}
+WITHHELD = ("runs/nvidia-", "runs/claude-")  # model replies kept out of the public copy, history included
+
+
+def withheld(paths) -> list[str]:
+    return [p for p in paths if p.startswith(WITHHELD)]
 
 
 def git(*args, cwd=OUT, check=True, env=None) -> subprocess.CompletedProcess:
@@ -53,7 +60,8 @@ def rebuild() -> None:
         shutil.rmtree(OUT, onerror=_rm_readonly)
     git("clone", "-q", "--no-local", str(ROOT), str(OUT), cwd=ROOT)
     repl = TOOLS / "replacements.txt"
-    subprocess.run([str(FILTER), "--invert-paths", "--path-glob", "runs/nvidia-*", "--replace-text", str(repl),
+    globs = [x for w in WITHHELD for x in ("--path-glob", w + "*")]
+    subprocess.run([str(FILTER), "--invert-paths", *globs, "--replace-text", str(repl),
                     "--replace-message", str(repl), "--force"], cwd=OUT, check=True, capture_output=True)
     git("config", "user.name", PLACEHOLDER[0])
     git("config", "user.email", PLACEHOLDER[1])
@@ -84,14 +92,14 @@ def grep_all(pattern: str, regex: bool, revs: list[str]) -> list[str]:
 def checks() -> list[tuple[str, bool, str]]:
     revs = git("rev-list", "--all").stdout.split()
     res = []
-    paths = {p for p in git("log", "--all", "--name-only", "--format=").stdout.splitlines() if p.startswith("runs/nvidia-")}
-    res.append(("no NVIDIA reply files in any commit", not paths, f"{len(paths)} paths"))
+    paths = set(withheld(git("log", "--all", "--name-only", "--format=").stdout.splitlines()))
+    res.append(("no NVIDIA or Claude reply files in any commit", not paths, f"{len(paths)} paths"))
     hits = [h for pat, rx in name_patterns() for h in grep_all(pat, rx, revs)]
     res.append(("no local user name in any file of any commit", not hits, f"{len(hits)} hits"))
     msgs = git("log", "--all", "--format=%B").stdout
     bad_msg = [p for p, rx in name_patterns() if (re.search(p, msgs, re.I) if rx else p.lower() in msgs.lower())]
     res.append(("no local user name in commit messages", not bad_msg, f"{len(bad_msg)} patterns"))
-    keys = grep_all(r"nvapi-[A-Za-z0-9_-]{20,}", True, revs)
+    keys = grep_all(r"nvapi-[A-Za-z0-9_-]{20,}", True, revs) + grep_all(r"sk-ant-[A-Za-z0-9_-]{20,}", True, revs)
     res.append(("no key-like strings in any commit", not keys, f"{len(keys)} hits"))
     ids = {line for line in git("log", "--all", "--format=%an <%ae>%n%cn <%ce>").stdout.splitlines() if line.strip()}
     ok_id = ids == {f"{PLACEHOLDER[0]} <{PLACEHOLDER[1]}>"}
@@ -123,9 +131,9 @@ def push(dry_run: bool = False) -> int:
                 git("merge", "--abort", check=False)
                 print(f"Not pushed: merging the changes made on GitHub conflicted.\n{(m.stdout + m.stderr).strip()[-400:]}")
                 return 4
-            bad = [p for p in git("ls-tree", "-r", "--name-only", "HEAD").stdout.splitlines() if p.startswith("runs/nvidia-")]
+            bad = withheld(git("ls-tree", "-r", "--name-only", "HEAD").stdout.splitlines())
             if bad:
-                print(f"Not pushed: after the merge, {len(bad)} NVIDIA reply files are in the tree.")
+                print(f"Not pushed: after the merge, {len(bad)} withheld reply files are in the tree.")
                 return 4
             print(f"Merged {len(git('rev-list', 'HEAD..origin/main').stdout.split()) or 'the'} GitHub-only commit(s) "
                   f"from {published[:10]}.")

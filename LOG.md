@@ -518,3 +518,11 @@ The owner replied "Approve as recommended" to the Gate 1 package. What that sett
   - The public copy would include it: `public_release.py` drops only `runs/nvidia-*`.
   - Whether to publish Claude's raw replies, or only the reports, is the owner's call.
     Nothing has been pushed.
+- **Publication: reports only (owner, 2026-12-18: "Reports only").**
+  - `scripts/public_release.py` now removes `runs/claude-*` as well as `runs/nvidia-*` from
+    the public copy, history included. Its privacy checks and post-merge check cover both.
+  - The key check now also looks for Anthropic-style keys (`sk-ant-` followed by 20 or more
+    characters).
+  - Claude's replies first appear in unpublished commits, so the commits already on GitHub
+    keep their hashes and the push stays a fast-forward.
+  - README and CLAUDE.md now say so.

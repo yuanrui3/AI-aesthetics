@@ -106,14 +106,14 @@ at the start of a session.
 - **Do not read replies in `runs/claude-test/` until the analysis script has been
   self-tested** on simulated replies. Until then, look only at the terminal, batch events,
   counts and spend.
-- **Before publishing, ask the owner:** `public_release.py` drops only `runs/nvidia-*`, so
-  `runs/claude-*` would go public.
+- **Tier 2 is published as reports only** (owner, 2026-12-18). `public_release.py` drops
+  `runs/claude-*` as well as `runs/nvidia-*`.
 
 ## The public copy
 
 - **GitHub holds a filtered copy of this repository.** It is rebuilt with
-  `.\.venv\Scripts\python.exe scripts/public_release.py`, which drops `runs/nvidia-*` and
-  local user names and runs the privacy checks.
+  `.\.venv\Scripts\python.exe scripts/public_release.py`. It drops `runs/nvidia-*`,
+  `runs/claude-*` and local user names, then runs the privacy checks.
   - `--push` publishes, only if every check passes. Never force, and never push by other
     means.
   - `--push --dry-run` tests everything without sending.

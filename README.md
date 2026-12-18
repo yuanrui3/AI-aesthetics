@@ -27,12 +27,15 @@ score is the model's effect beside the published human one.
     `FROZEN_CLAUDE.json` pins it.
   - The one-page summary is `reports/claude_tier2_summary.md`, and the full tables are in
     `reports/claude_tier2.md`.
+  - By the owner's choice, Tier 2 is published as reports only. Claude's raw replies
+    (`runs/claude-*`) are left out of the public copy, history included.
 - **The NVIDIA models' raw replies are not published.** NVIDIA's API Trial Terms of
   Service (section 4.2) do not allow redistributing generated content, so `runs/nvidia-*`
   is left out of the public copy, history included. Results for those models appear only as
   aggregates in the reports.
 - **The public copy is a filtered copy of the working repository.** It has the same commits
-  and dates. The NVIDIA reply files are removed, and local Windows user paths read `USER`.
+  and dates. The NVIDIA and Claude reply files are removed, and local Windows user paths
+  read `USER`.
 - **Licences:** code under MIT (`LICENSE`); documents and data under CC BY 4.0
   (`LICENSE-docs.md`).
 

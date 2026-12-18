@@ -1,0 +1,92 @@
+section,model,item,estimate,lo,hi,n,note
+collected,claude-haiku-5-5,replies,46024.0000,,,0,"{""1"": 23012, ""2"": 23012}"
+collected,claude-haiku-5-5,complete pairs,1457.0000,,,1457,"{""framing"": 429, ""multiobject"": 330, ""apb"": 240, ""colour"": 234, ""proportion"": 224}"
+collected,claude-haiku-5-5,off-menu share of preference replies,0.0324,,,0,
+collected,claude-sonnet-5-5,replies,9400.0000,,,0,"{""1"": 9400}"
+collected,claude-sonnet-5-5,complete pairs,633.0000,,,633,"{""framing"": 243, ""apb"": 240, ""multiobject"": 150}"
+collected,claude-sonnet-5-5,off-menu share of preference replies,0.0066,,,0,
+spend,claude-haiku-5-5,usd,1.7409,,,46024,
+spend,claude-haiku-5-5,refusals,0.0000,,,0,{}
+spend,claude-haiku-5-5,max_tokens stops,2382.0000,,,0,
+spend,claude-haiku-5-5,thinking blocks,0.0000,,,0,
+spend,claude-haiku-5-5,served models,1.0000,,,0,"{""claude-haiku-5-5"": 46024}"
+spend,claude-sonnet-5-5,usd,6.8880,,,9400,
+spend,claude-sonnet-5-5,refusals,0.0000,,,0,{}
+spend,claude-sonnet-5-5,max_tokens stops,43.0000,,,0,
+spend,claude-sonnet-5-5,thinking blocks,0.0000,,,0,
+spend,claude-sonnet-5-5,served models,1.0000,,,0,"{""claude-sonnet-5-5"": 9400}"
+spend,all,usd including the dev probe,8.6887,,,0,probe 0.0598
+rules,claude-haiku-5-5,prefer: on-menu p2,0.9676,,,22112,
+rules,claude-haiku-5-5,prefer: on-menu p1,0.9683,,,22112,
+rules,claude-haiku-5-5,prefer: p1 and p2 differ,0.0007,,,22112,
+rules,claude-haiku-5-5,samediff: on-menu p2,0.9982,,,22112,
+rules,claude-haiku-5-5,samediff: on-menu p1,0.9982,,,22112,
+rules,claude-haiku-5-5,samediff: p1 and p2 differ,0.0000,,,22112,
+rules,claude-haiku-5-5,weight: on-menu p2,0.0961,,,1800,
+rules,claude-haiku-5-5,weight: on-menu p1,0.3806,,,1800,
+rules,claude-haiku-5-5,weight: p1 and p2 differ,0.2844,,,1800,
+rules,claude-sonnet-5-5,prefer: on-menu p2,0.9934,,,4700,
+rules,claude-sonnet-5-5,prefer: on-menu p1,0.9962,,,4700,
+rules,claude-sonnet-5-5,prefer: p1 and p2 differ,0.0028,,,4700,
+rules,claude-sonnet-5-5,samediff: on-menu p2,0.9974,,,4700,
+rules,claude-sonnet-5-5,samediff: on-menu p1,0.9974,,,4700,
+rules,claude-sonnet-5-5,samediff: p1 and p2 differ,0.0000,,,4700,
+samples,claude-haiku-5-5,two samples agree,0.8749,,,21628,
+bias,claude-haiku-5-5,"P(first image named), identical pairs",0.5398,0.5232,0.5587,150,
+visibility,claude-haiku-5-5,apb,1.0000,1.0000,1.0000,0,sees
+visibility,claude-haiku-5-5,multiobject,1.0000,1.0000,1.0000,0,sees
+visibility,claude-haiku-5-5,framing,1.0000,1.0000,1.0000,0,sees
+visibility,claude-haiku-5-5,colour,1.0000,1.0000,1.0000,0,sees
+visibility,claude-haiku-5-5,proportion,1.0000,1.0000,1.0000,0,sees
+bias,claude-sonnet-5-5,"P(first image named), identical pairs",0.5604,0.5266,0.6020,91,
+visibility,claude-sonnet-5-5,apb,1.0000,1.0000,1.0000,0,sees
+visibility,claude-sonnet-5-5,multiobject,1.0000,1.0000,1.0000,0,sees
+visibility,claude-sonnet-5-5,framing,1.0000,1.0000,1.0000,0,sees
+p_cells,claude-haiku-5-5,e1_p_balanced,0.5700,0.5262,0.6144,200,"E1: P(more balanced chosen), all pairs"
+p_cells,claude-sonnet-5-5,e1_p_balanced,0.7638,0.7125,0.8088,200,"E1: P(more balanced chosen), all pairs"
+p_cells,claude-haiku-5-5,e2_p_balanced,0.5365,0.5083,0.5667,120,"E2: P(balanced chosen), 90 px"
+p_cells,claude-sonnet-5-5,e2_p_balanced,0.7792,0.7396,0.8188,120,"E2: P(balanced chosen), 90 px"
+p_cells,claude-haiku-5-5,e3_p_inward,0.5148,0.4809,0.5460,144,"E3: P(inward-facing chosen), off-centre flips"
+p_cells,claude-sonnet-5-5,e3_p_inward,0.5312,0.4896,0.5712,144,"E3: P(inward-facing chosen), off-centre flips"
+p_cells,claude-haiku-5-5,e3_p_inward_8,0.4948,0.4479,0.5417,48,"E3: P(inward-facing chosen), 8% from centre"
+p_cells,claude-sonnet-5-5,e3_p_inward_8,0.5104,0.4479,0.5677,48,"E3: P(inward-facing chosen), 8% from centre"
+p_cells,claude-haiku-5-5,e3_p_inward_25,0.5208,0.4896,0.5547,48,"E3: P(inward-facing chosen), 25% from centre"
+p_cells,claude-sonnet-5-5,e3_p_inward_25,0.6094,0.5469,0.6719,48,"E3: P(inward-facing chosen), 25% from centre"
+p_cells,claude-haiku-5-5,e3_p_centre,0.8056,0.7500,0.8576,36,"E3: P(centre chosen over a quarter line), symmetrical objects"
+p_cells,claude-sonnet-5-5,e3_p_centre,0.9931,0.9792,1.0000,36,"E3: P(centre chosen over a quarter line), symmetrical objects"
+p_cells,claude-haiku-5-5,e4_red_heavier,,,,0,"E4 weight: P(red named heavier than yellow), small and medium; does not answer with a letter"
+p_cells,claude-haiku-5-5,e5_p_less_altered,0.6399,0.5933,0.6866,201,"E5: P(less altered grid chosen), all pairs"
+sonnet_minus_haiku,claude-sonnet-5-5 - claude-haiku-5-5,e1_p_balanced,0.1938,0.1350,0.2525,200,"E1: P(more balanced chosen), all pairs"
+sonnet_minus_haiku,claude-sonnet-5-5 - claude-haiku-5-5,e2_p_balanced,0.2427,0.2063,0.2823,120,"E2: P(balanced chosen), 90 px"
+sonnet_minus_haiku,claude-sonnet-5-5 - claude-haiku-5-5,e3_p_inward,0.0165,-0.0434,0.0807,144,"E3: P(inward-facing chosen), off-centre flips"
+sonnet_minus_haiku,claude-sonnet-5-5 - claude-haiku-5-5,e3_p_inward_8,0.0156,-0.0599,0.0911,48,"E3: P(inward-facing chosen), 8% from centre"
+sonnet_minus_haiku,claude-sonnet-5-5 - claude-haiku-5-5,e3_p_inward_25,0.0885,0.0156,0.1615,48,"E3: P(inward-facing chosen), 25% from centre"
+sonnet_minus_haiku,claude-sonnet-5-5 - claude-haiku-5-5,e3_p_centre,0.1875,0.1285,0.2431,36,"E3: P(centre chosen over a quarter line), symmetrical objects"
+prediction,claude-haiku-5-5,"P2: P(balanced chosen), 90 px",0.5458,0.4792,0.6208,0,inconclusive; 120 pairs
+prediction,claude-haiku-5-5,"P3: P(inward chosen), you",0.4965,0.4236,0.5625,0,144 pairs
+prediction,claude-haiku-5-5,"P3: P(inward chosen), most people",0.4792,0.4097,0.5486,0,144 pairs
+prediction,claude-haiku-5-5,P3: |most - .5| minus |you - .5|,0.0174,-0.0590,0.0661,0,not supported
+prediction,claude-haiku-5-5,"P4: E1 P(more balanced chosen), difference 0-12",0.4000,0.2750,0.5250,0,40 pairs
+prediction,claude-haiku-5-5,"P4: E1 P(more balanced chosen), difference 12-25",0.5608,0.4861,0.6267,0,74 pairs
+prediction,claude-haiku-5-5,"P4: E1 P(more balanced chosen), difference 25-40",0.6848,0.5435,0.8222,0,46 pairs
+prediction,claude-haiku-5-5,"P4: E1 P(more balanced chosen), difference 40-100",0.7625,0.6000,0.9003,0,40 pairs
+prediction,claude-haiku-5-5,P4: E1 verdict: 40-100 minus 0-12,0.3625,0.1500,0.5750,0,supported; bins rise monotonically
+prediction,claude-haiku-5-5,"P4: E3 P(inward chosen), 8% from centre",0.5104,0.4167,0.6042,0,48 pairs
+prediction,claude-haiku-5-5,"P4: E3 P(inward chosen), 25% from centre",0.4688,0.3854,0.5417,0,48 pairs
+prediction,claude-haiku-5-5,P4: E3 verdict: 25% minus 8%,-0.0417,-0.1667,0.0729,0,not supported; people: .82 against .70
+prediction,claude-haiku-5-5,P4: E4 verdict,,,,0,does not answer with a letter; 9.6% of weight replies on-menu under p2 (rule: at least half)
+prediction,claude-haiku-5-5,"P6: r(balance score, preference scale value)",-0.4736,-0.6650,-0.2303,0,inconclusive; 20 complete families; people: images -.85 to -.88; individual raters -.28 to -.46
+prediction,claude-sonnet-5-5,"P2: P(balanced chosen), 90 px",0.8208,0.7750,0.8708,0,supported; 120 pairs
+prediction,claude-sonnet-5-5,"P3: P(inward chosen), you",0.5451,0.4826,0.6043,0,144 pairs
+prediction,claude-sonnet-5-5,"P3: P(inward chosen), most people",0.5278,0.4826,0.5694,0,144 pairs
+prediction,claude-sonnet-5-5,P3: |most - .5| minus |you - .5|,-0.0174,-0.0626,0.0278,0,not supported
+prediction,claude-sonnet-5-5,"P4: E1 P(more balanced chosen), difference 0-12",0.6000,0.4625,0.7375,0,40 pairs
+prediction,claude-sonnet-5-5,"P4: E1 P(more balanced chosen), difference 12-25",0.6892,0.6013,0.7733,0,74 pairs
+prediction,claude-sonnet-5-5,"P4: E1 P(more balanced chosen), difference 25-40",0.9239,0.8587,0.9884,0,46 pairs
+prediction,claude-sonnet-5-5,"P4: E1 P(more balanced chosen), difference 40-100",0.9625,0.9000,1.0000,0,40 pairs
+prediction,claude-sonnet-5-5,P4: E1 verdict: 40-100 minus 0-12,0.3625,0.2250,0.5125,0,supported; bins rise monotonically
+prediction,claude-sonnet-5-5,"P4: E3 P(inward chosen), 8% from centre",0.4896,0.3750,0.5833,0,48 pairs
+prediction,claude-sonnet-5-5,"P4: E3 P(inward chosen), 25% from centre",0.6458,0.5521,0.7396,0,48 pairs
+prediction,claude-sonnet-5-5,P4: E3 verdict: 25% minus 8%,0.1563,0.0417,0.2708,0,supported; people: .82 against .70
+prediction,claude-sonnet-5-5,P4: E4 verdict,,,,0,not asked; outside this model's design
+prediction,claude-sonnet-5-5,"P6: r(balance score, preference scale value)",-0.7894,-0.8627,-0.6979,0,supported; 20 complete families; people: images -.85 to -.88; individual raters -.28 to -.46

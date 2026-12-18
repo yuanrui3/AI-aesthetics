@@ -21,6 +21,12 @@ score is the model's effect beside the published human one.
   opened, and `FROZEN_API.json` pins it.
 - **NVIDIA addendum results:** the one-page summary is `reports/nvidia_addendum_summary.md`,
   and the full tables are in `reports/nvidia_addendum.md`.
+- **Tier 2 (Claude Haiku 5.5 and Claude Sonnet 5.5) is finished.**
+  - It ran on Anthropic's Batch API, paid for by the owner: $8.69 of a $10 approval.
+  - Its design is `PLAN.md`'s sixth amendment, written before any test request, and
+    `FROZEN_CLAUDE.json` pins it.
+  - The one-page summary is `reports/claude_tier2_summary.md`, and the full tables are in
+    `reports/claude_tier2.md`.
 - **The NVIDIA models' raw replies are not published.** NVIDIA's API Trial Terms of
   Service (section 4.2) do not allow redistributing generated content, so `runs/nvidia-*`
   is left out of the public copy, history included. Results for those models appear only as

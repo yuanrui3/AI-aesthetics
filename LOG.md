@@ -492,3 +492,29 @@ The owner replied "Approve as recommended" to the Gate 1 package. What that sett
   - Haiku's simulated weight on-menu share came out at .261 against an expected .291.
     Five more seeds gave .274 to .313, so it was noise, not a bug.
   - `--final` refuses while any batch is open or the ledger changed in the last 10 minutes.
+- **The test run finished at 16:17 local time (21:17 UTC), 78 minutes after it started.**
+  - All three stages completed with no failed request: Haiku 23,012 replies, Sonnet 9,400,
+    then Haiku 23,012 again.
+  - Spent $8.69 including the probe and look ($1.74 Haiku, $6.89 Sonnet). The $9.50 stop was
+    never reached. No refusals and no thinking blocks; every reply came from the requested
+    model.
+- **`claude_report.py --final` ran at 21:31 UTC** without error. It wrote
+  `reports/claude_tier2.md` and `.csv`.
+  - Haiku's weight replies are 9.6% on-menu under p2, so its E4 weight effect is reported as
+    "does not answer with a letter", as pre-registered.
+- **Checks on the replies, made after the report.**
+  - Every reply that p1 and p2 read differently is a description ("Image A has the duck
+    facing right ...").
+  - 409 of Haiku's 717 off-menu preference replies are on identical pairs, where it says the
+    images look the same and declines to choose. That is 34% of its preference replies on
+    identical pairs, so its position bias rests on the rest. This goes in the summary,
+    labelled as a count made after the report.
+  - I had told the owner "most" of the off-menu replies were on identical pairs before
+    counting. The count (57%) bears it out.
+- **`reports/claude_tier2_summary.md` written:** one page, findings first, with every
+  number copied from the report apart from the marked count. README gained a Tier 2 status
+  line.
+- **Committed `runs/claude-test/` locally** (44 MB).
+  - The public copy would include it: `public_release.py` drops only `runs/nvidia-*`.
+  - Whether to publish Claude's raw replies, or only the reports, is the owner's call.
+    Nothing has been pushed.

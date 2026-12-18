@@ -492,7 +492,7 @@ The owner replied "Approve as recommended" to the Gate 1 package. What that sett
   - Haiku's simulated weight on-menu share came out at .261 against an expected .291.
     Five more seeds gave .274 to .313, so it was noise, not a bug.
   - `--final` refuses while any batch is open or the ledger changed in the last 10 minutes.
-- **The test run finished at 16:17 local time (21:17 UTC), 78 minutes after it started.**
+- **The test run finished at 16:17 local time (21:17 UTC), 18 minutes after it started.**
   - All three stages completed with no failed request: Haiku 23,012 replies, Sonnet 9,400,
     then Haiku 23,012 again.
   - Spent $8.69 including the probe and look ($1.74 Haiku, $6.89 Sonnet). The $9.50 stop was

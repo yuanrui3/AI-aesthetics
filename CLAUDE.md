@@ -28,8 +28,9 @@ at the start of a session.
   models filling 16 GB made both 7 to 28 times slower. Make every long job resumable.
 - **Stimuli are generated in code only.** No reproductions of artworks or real designs,
   public-domain ones included.
-- **Spend: zero by default.** Paid API use needs the owner's explicit approval. Tier 2
-  (Claude models) is unconfirmed: never look for `ANTHROPIC_API_KEY`.
+- **Spend: zero by default.** Paid API use needs the owner's explicit approval. The only
+  approval so far is $10 of the owner's Anthropic credit for Tier 2 (2026-12-18), with a hard
+  stop at $9.50. Never look for `ANTHROPIC_API_KEY`.
 - **Secrets.**
   - Read keys from the environment or a hidden prompt. Never write them to disk, logs,
     shell history or commits.
@@ -86,6 +87,27 @@ at the start of a session.
 - **Trial terms:** evaluation only, not production. Do not distribute generated replies:
   they stay in this local repo, and reports give aggregates. NVIDIA may withdraw a model at
   any time.
+
+## Claude API (Tier 2)
+
+- **The owner's Anthropic key is never stored and never read from the environment.** Claude
+  Code reads `ANTHROPIC_API_KEY` too.
+  - The scripts ask for the key at a hidden prompt, as for NVIDIA. The owner checks for
+    "Key received: 106 characters".
+  - Each new process asks again.
+- **The SDK lives in `.tools/claude-venv` (git-ignored).** Run Claude commands with
+  `.\.tools\claude-venv\Scripts\python.exe`, and rebuild the venv from
+  `scripts/claude_requirements.txt`.
+- **`FROZEN_CLAUDE.json` pins the code** (`CLAUDE_PATHS` in `scripts/run_claude.py`).
+- **The test run:** `.\.tools\claude-venv\Scripts\python.exe scripts/run_claude.py run`.
+  - It uses the Message Batches API. Batches keep running on Anthropic's side if the
+    terminal closes, and the same command collects them and sends nothing twice.
+  - It stops before $9.50 in total. Any further spend needs the owner's approval.
+- **Do not read replies in `runs/claude-test/` until the analysis script has been
+  self-tested** on simulated replies. Until then, look only at the terminal, batch events,
+  counts and spend.
+- **Before publishing, ask the owner:** `public_release.py` drops only `runs/nvidia-*`, so
+  `runs/claude-*` would go public.
 
 ## The public copy
 

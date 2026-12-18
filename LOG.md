@@ -428,3 +428,49 @@ The owner replied "Approve as recommended" to the Gate 1 package. What that sett
     `scripts/public_release.py --push`: all five checks passed. GitHub went from `6ba353c` to
     `21fd4c6`, with no force and the owner's Zenodo commit kept. Read back from GitHub: the
     corrected P6 sentence is there, `.zenodo.json` is there, and no `runs/nvidia-*` path is.
+
+## 2026-12-18 (Tier 2: Claude models)
+
+- **The owner approved $10 of their own Anthropic API credit ("I give you $10").** Gate 2
+  had costed Tier 2 at about $12.50 and assumed the key would be set in
+  `ANTHROPIC_API_KEY`. Both changed:
+  - The design was fitted to $10 (below).
+  - The key is read only at a hidden prompt. Claude Code itself reads `ANTHROPIC_API_KEY`,
+    and the brief says never to look for it.
+  - I advised turning auto-reload off in the Console. That setting is the owner's, and I
+    cannot check it.
+- **The SDK has its own venv, `.tools/claude-venv`.** Adding `anthropic` to `pyproject.toml`
+  would have changed `uv.lock`, both frozen paths of the main run. The pins are in
+  `scripts/claude_requirements.txt`; numpy and pillow match `uv.lock`.
+- **Request settings** (all in PLAN.md's sixth amendment):
+  - Thinking off, as for every other model. Sonnet 5.5 rejects `disabled` with a 400, so it
+    gets `between_tools`; no tools are sent, and the probe returned no thinking blocks.
+  - Effort pinned at each model's default (Haiku `medium`, Sonnet `high`), so it is recorded
+    rather than implied.
+  - No sampling parameters: API version `2026-10-21` rejects them.
+  - No seeds: the API has none.
+  - No server-side fallbacks: a fallback would answer with a different model than the one
+    under study.
+  - Batches at half price, 4,000 requests each.
+- **Design within $10.** Haiku answers all 23,012 presentations, then Sonnet the 9,400 from
+  E1, E2 at 90 px, and E3 flip and centre (Gate 2's subset), then Haiku all 23,012 again.
+  - Haiku's second sample is last, so a shortfall cuts the least valuable data.
+  - The runner refuses any batch whose worst case could take the total past $9.50.
+  - Dry-run bound: about $9.97 if every reply hit the 16-token cap. Expected: about $8.80.
+- **Reply rule p2, added before any test request.** In the dev look, both models described
+  the E4 weight images instead of answering with a letter. Rule p1 read Haiku's "Image A has
+  the largest coloured rectangle ..." as the answer A in 6 of 8 replies. p2 requires the
+  letter to stand alone. On the preference and same/different probe replies, p1 and p2
+  agree.
+- **Dev spend:** the probe (22 direct requests per model and a batch of 6) and the look
+  (8 weight replies per model) cost $0.0598 together.
+- **Self-tests before the freeze:**
+  - A fake-client end-to-end run, with no network and 2% of results errored, finished all
+    three stages without duplicates. With a $5 budget it stopped cleanly partway through
+    Sonnet.
+  - Two runner bugs were caught and fixed before the freeze: the `dry-run` command was not
+    registered, and the stage loop's break condition had wrong operator precedence.
+- **Frozen at `12aceef`** (`FROZEN_CLAUDE.json`, commit `7f72648`).
+- **Test run started at 15:59 local time (20:59 UTC)** in the app terminal tab "Claude run".
+  The key was accepted at the first paste. Haiku's first stage was sent as 6 batches with a
+  worst case of $0.17 each.

@@ -474,3 +474,21 @@ The owner replied "Approve as recommended" to the Gate 1 package. What that sett
 - **Test run started at 15:59 local time (20:59 UTC)** in the app terminal tab "Claude run".
   The key was accepted at the first paste. Haiku's first stage was sent as 6 batches with a
   worst case of $0.17 each.
+- **Analysis script written and self-tested while the run went, before any test reply was
+  read: `scripts/claude_report.py`.**
+  - It reuses `api_report.py` and `predictions.py` unchanged. Its docstring fixes the details
+    the amendment left open:
+    - Haiku's two samples are pooled per presentation.
+    - Completeness is judged against each model's own design.
+    - E4 weight and E5 read "not asked" for Sonnet.
+    - Sonnet minus Haiku is compared on pairs complete for both.
+    - p1 against p2 is a comparison table only.
+    - Sample agreement, stop reasons, refusals, served model and spend are descriptive.
+  - **Self-test** (two simulated scenarios, 35 s): it passed.
+    - The P_cells, the Sonnet minus Haiku difference and the off-menu shares fell within .01
+      of the truth.
+    - The E4 rule triggered when 70% of weight replies were descriptions, and did not when
+      none were.
+  - Haiku's simulated weight on-menu share came out at .261 against an expected .291.
+    Five more seeds gave .274 to .313, so it was noise, not a bug.
+  - `--final` refuses while any batch is open or the ledger changed in the last 10 minutes.

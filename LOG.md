@@ -526,3 +526,18 @@ The owner replied "Approve as recommended" to the Gate 1 package. What that sett
   - Claude's replies first appear in unpublished commits, so the commits already on GitHub
     keep their hashes and the push stays a fast-forward.
   - README and CLAUDE.md now say so.
+- **Published, 2026-12-18, on the owner's say.**
+  - `scripts/public_release.py --push --dry-run` passed all five checks. Then `--push` took
+    GitHub from `21fd4c6` to `5a0051f`, with no force. As designed, the script merged the
+    owner's Zenodo commit again.
+  - The first `--push` attempt stopped before building anything: my own shell was sitting
+    inside `public_release/`, so Windows would not delete the folder. Moving the shell out
+    fixed it. Nothing had been sent.
+  - Read back from GitHub:
+    - the head is `5a0051f`;
+    - the three `reports/claude_tier2*` files and the README's Tier 2 lines are there;
+    - no `runs/nvidia-*` or `runs/claude-*` path appears in any commit;
+    - `.zenodo.json` is byte-identical to the local copy.
+  - Still open: `.zenodo.json`'s description says only NVIDIA replies are left out.
+    Changing it is the owner's call, since it is their file and Zenodo reads it only at a
+    release.

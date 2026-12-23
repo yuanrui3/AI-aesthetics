@@ -541,3 +541,12 @@ The owner replied "Approve as recommended" to the Gate 1 package. What that sett
   - Still open: `.zenodo.json`'s description says only NVIDIA replies are left out.
     Changing it is the owner's call, since it is their file and Zenodo reads it only at a
     release.
+
+## 2026-12-23
+
+- **`.zenodo.json` brought in step with the reports-only publication (owner: "Yes, update
+  it").**
+  - The description's last clause now says replies from the NVIDIA API "and the Anthropic
+    API" are not included. The rest of the owner's text is unchanged.
+  - Checked before editing: GitHub was still at `5a0051f`, with no edits there since the
+    last push.
